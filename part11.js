@@ -18,6 +18,16 @@ document.addEventListener("keydown", function () {
     }
 });
 
+let startBtn = document.querySelector("#startBtn");
+startBtn.addEventListener("click", function () {
+    if (started == false) {
+        console.log("game is started");
+        started = true;
+
+        levelUp();
+    }
+});
+
 function gameFlash(btn) {
     btn.classList.add("flash");
     setTimeout(function () {
@@ -33,20 +43,19 @@ function userFlash(btn) {
 }
 
 function levelUp() {
-    userSeq = []; // reset user's clicks for the new round
+    userSeq = [];
     level++;
     h2.innerText = `level ${level}`;
 
     let randIdx = Math.floor(Math.random() * 4);
     let randColor = btns[randIdx];
-    let randBtn = document.querySelector(`.${randColor}`);// suppose randColor = "yellow"; so `.${randColor}` becomes ".yellow" and document.querySelector(".yellow"); finds the HTML element having <button class="yellow"></button> So now randbtn contains the actual button element.
+    let randBtn = document.querySelector(`.${randColor}`);
     gameSeq.push(randColor);
     console.log(gameSeq);
     gameFlash(randBtn);
 }
 
 function checkAns() {
-    //console.log("curr level:",level);
     let idx = userSeq.length - 1;
 
     if (userSeq[idx] == gameSeq[idx]) {
@@ -54,7 +63,7 @@ function checkAns() {
             setTimeout(levelUp, 1000);
         }
     } else {
-        h2.innerHTML = `Game Over ! your score was <b>${level}</b> <br> Press any key to start.`;
+        h2.innerHTML = `Game Over ! your score was <b>${level}</b> <br> Press any key or tap Start to begin.`;
         document.querySelector("body").style.backgroundColor = "red";
         setTimeout(function () {
             document.querySelector("body").style.color = "white";
@@ -65,7 +74,7 @@ function checkAns() {
 }
 
 function btnPress() {
-    let btn = this; //this is diffrent btn and same as above ,bcz it declared in an seprate function
+    let btn = this;
     userFlash(btn);
 
     userColor = btn.getAttribute("id");
