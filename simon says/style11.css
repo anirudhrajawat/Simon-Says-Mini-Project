@@ -1,0 +1,128 @@
+:root {
+    --red: #e0475c;
+    --yellow: #f2b537;
+    --green: #3fb98c;
+    --purple: #7c6cf2;
+    --ink: #f4f1ea;
+    --dim: #a9a49a;
+    --bg-1: #14141a;
+    --bg-2: #1e1e26;
+    --ring: #0c0c10;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: radial-gradient(circle at 50% 20%, var(--bg-2), var(--bg-1) 70%);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    text-align: center;
+    padding: 24px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--dim);
+}
+
+h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+h2 b {
+    color: var(--yellow);
+}
+
+.board {
+    position: relative;
+    width: min(78vw, 360px);
+    height: min(78vw, 360px);
+}
+
+.btn-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 6px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--ring);
+    box-shadow:
+        0 0 0 10px var(--ring),
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        inset 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+.btn {
+    border: none;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    outline-offset: 4px;
+    transition: filter 0.1s ease, transform 0.1s ease;
+    filter: saturate(0.85) brightness(0.85);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--ink);
+}
+
+.red {
+    background: var(--red);
+    border-radius: 100% 0 0 0;
+}
+
+.yellow {
+    background: var(--yellow);
+    border-radius: 0 100% 0 0;
+}
+
+.green {
+    background: var(--green);
+    border-radius: 0 0 0 100%;
+}
+
+.purple {
+    background: var(--purple);
+    border-radius: 0 0 100% 0;
+}
+
+.flash {
+    filter: saturate(1) brightness(1.6) !important;
+}
+
+.userflash {
+    filter: saturate(1.15) brightness(1.35) !important;
+    transform: scale(0.97);
+}
+
+.hint {
+    color: var(--dim);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
